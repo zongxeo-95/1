@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark IDE Palette (Default - inspired by Android Studio New UI / VS Code Dark Modern) -->
+    <color name="ide_bg">#0D1117</color>
+    <color name="ide_surface">#161B22</color>
+    <color name="ide_surface_variant">#1F2630</color>
+    <color name="ide_elevated">#262E3A</color>
+    <color name="ide_border">#303846</color>
+
+    <color name="ide_primary">#4C8DFF</color>
+    <color name="ide_primary_variant">#3B76E1</color>
+    <color name="ide_on_primary">#FFFFFF</color>
+    <color name="ide_primary_container">#1B3258</color>
+    <color name="ide_on_primary_container">#D6E4FF</color>
+
+    <color name="ide_secondary">#3FB950</color>
+    <color name="ide_secondary_container">#15361E</color>
+    <color name="ide_tertiary">#A371F7</color>
+    <color name="ide_tertiary_container">#2A1F42</color>
+
+    <color name="ide_text_primary">#E6EDF3</color>
+    <color name="ide_text_secondary">#9BA7B4</color>
+    <color name="ide_text_muted">#6E7681</color>
+
+    <color name="ide_success">#22C55E</color>
+    <color name="ide_warning">#F59E0B</color>
+    <color name="ide_error">#F85149</color>
+    <color name="ide_info">#58A6FF</color>
+
+    <!-- File & Language badge colors -->
+    <color name="lang_java">#E76F51</color>
+    <color name="lang_kotlin">#A371F7</color>
+    <color name="lang_xml">#38BDF8</color>
+    <color name="lang_web">#F59E0B</color>
+    <color name="lang_gradle">#22C55E</color>
+    <color name="lang_json">#FACC15</color>
+    <color name="lang_apk">#3DDC84</color>
+
+    <color name="transparent">#00000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="launcher_bg">#0E172A</color>
+</resources>

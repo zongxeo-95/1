@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="6dp"
+    android:background="@color/ide_surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <ImageView
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_apk" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvApkName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="app-debug.apk"
+            android:textColor="@color/ide_text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvApkInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="offline • 1.2 MB"
+            android:textColor="@color/ide_text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnVerifyApk"
+        style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:minWidth="0dp"
+        android:paddingHorizontal="8dp"
+        android:text="Chữ ký"
+        android:textSize="11sp" />
+
+    <ImageButton
+        android:id="@+id/btnShareApk"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_share_apk"
+        android:src="@drawable/ic_share"
+        app:tint="@color/ide_text_primary" />
+
+    <ImageButton
+        android:id="@+id/btnInstallApk"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_install_apk"
+        android:src="@drawable/ic_install"
+        app:tint="@color/ide_success" />
+
+</LinearLayout>

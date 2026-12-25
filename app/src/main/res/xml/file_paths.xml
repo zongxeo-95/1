@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <files-path name="projects" path="projects/" />
+    <files-path name="apks" path="projects/" />
+    <files-path name="keystores" path="keystores/" />
+    <files-path name="toolchain" path="toolchain/" />
+    <cache-path name="cache_exports" path="exports/" />
+    <external-files-path name="ext_files" path="." />
+</paths>

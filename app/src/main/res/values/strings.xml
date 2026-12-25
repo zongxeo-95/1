@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidForge IDE</string>
+    <string name="app_subtitle">Android Studio trên di động • Offline &amp; Cloud APK</string>
+
+    <string name="action_new_project">Tạo dự án</string>
+    <string name="action_import_zip">Nhập ZIP</string>
+    <string name="action_keystore">Keystore</string>
+    <string name="action_settings">Cài đặt</string>
+    <string name="action_build">Xuất APK</string>
+    <string name="action_stop">Dừng</string>
+    <string name="action_save">Lưu</string>
+    <string name="action_layout_editor">Thiết kế UI</string>
+    <string name="action_web_preview">Xem thử Web</string>
+    <string name="action_install_apk">Cài đặt APK</string>
+    <string name="action_share_apk">Chia sẻ APK</string>
+    <string name="action_export_apk">Lưu APK ra ngoài</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_create">Tạo mới</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_refresh">Làm mới</string>
+    <string name="action_apply">Áp dụng</string>
+    <string name="action_rename">Đổi tên</string>
+    <string name="action_copy_path">Sao chép đường dẫn</string>
+    <string name="action_open">Mở dự án</string>
+
+    <string name="mode_offline">Offline</string>
+    <string name="mode_cloud">Cloud</string>
+
+    <string name="tab_build_log">Build Log</string>
+    <string name="tab_apks">APK đầu ra</string>
+    <string name="tab_diagnostics">Lỗi &amp; Cảnh báo</string>
+
+    <string name="section_templates">Mẫu dự án có sẵn</string>
+    <string name="section_recent_projects">Dự án gần đây</string>
+    <string name="empty_projects_title">Chưa có dự án nào</string>
+    <string name="empty_projects_desc">Chọn một mẫu ở trên hoặc nhấn \"Tạo dự án\" để bắt đầu lập trình và xuất APK.</string>
+
+    <string name="title_keystore">Quản lý Keystore &amp; Ký APK</string>
+    <string name="title_settings">Toolchain &amp; Cloud Build</string>
+    <string name="title_layout_editor">Trình thiết kế giao diện XML</string>
+    <string name="title_web_preview">Xem trước WebView</string>
+
+    <string name="msg_saved">Đã lưu tệp</string>
+    <string name="msg_no_file_open">Chọn một tệp trong cây thư mục để bắt đầu viết code.</string>
+    <string name="msg_build_running">Đang biên dịch APK…</string>
+    <string name="msg_build_success">Xuất APK thành công!</string>
+    <string name="msg_build_failed">Build thất bại. Xem tab Build Log để biết chi tiết.</string>
+</resources>

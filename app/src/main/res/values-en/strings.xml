@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DroidForge IDE</string>
+    <string name="app_subtitle">Mobile Android IDE • Offline &amp; Cloud APK</string>
+    <string name="action_new_project">New Project</string>
+    <string name="action_import_zip">Import ZIP</string>
+    <string name="action_keystore">Keystore</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_build">Build APK</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_save">Save</string>
+    <string name="action_layout_editor">UI Designer</string>
+    <string name="action_web_preview">Web Preview</string>
+    <string name="action_install_apk">Install APK</string>
+    <string name="action_share_apk">Share APK</string>
+    <string name="action_export_apk">Export APK</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_close">Close</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_copy_path">Copy path</string>
+    <string name="action_open">Open</string>
+</resources>

@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ide_bg">
+
+    <!-- Main IDE Workspace -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top IDE Toolbar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@color/ide_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="6dp">
+
+            <ImageButton
+                android:id="@+id/btnDrawer"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Cây thư mục"
+                android:src="@drawable/ic_menu"
+                app:tint="@color/ide_text_primary" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvProjectTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="Project"
+                    android:textColor="@color/ide_text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvActiveFile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="start"
+                    android:fontFamily="monospace"
+                    android:maxLines="1"
+                    android:text="MainActivity.java"
+                    android:textColor="@color/ide_text_secondary"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipBuildMode"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:layout_marginEnd="4dp"
+                android:text="Offline"
+                android:textColor="@color/ide_text_primary"
+                android:textSize="11sp"
+                app:chipBackgroundColor="@color/ide_elevated"
+                app:chipStrokeColor="@color/ide_border"
+                app:chipStrokeWidth="1dp"
+                app:chipMinTouchTargetSize="32dp" />
+
+            <ImageButton
+                android:id="@+id/btnDesignerOrPreview"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Thiết kế UI / Xem thử"
+                android:src="@drawable/ic_design"
+                app:tint="@color/ide_info" />
+
+            <ImageButton
+                android:id="@+id/btnSave"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_save"
+                android:src="@drawable/ic_save"
+                app:tint="@color/ide_text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnBuildApk"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_build"
+                android:src="@drawable/ic_play"
+                app:tint="@color/ide_success" />
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ide_border" />
+
+        <!-- Multi-Tab Bar -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvTabs"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@color/ide_surface"
+            android:orientation="horizontal" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ide_border" />
+
+        <!-- Editor Area -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <io.github.rosemoe.sora.widget.CodeEditor
+                android:id="@+id/codeEditor"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <TextView
+                android:id="@+id/tvNoFileOpen"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/ide_bg"
+                android:gravity="center"
+                android:padding="24dp"
+                android:text="@string/msg_no_file_open"
+                android:textColor="@color/ide_text_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Build Progress Strip -->
+        <ProgressBar
+            android:id="@+id/buildProgress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:max="100"
+            android:progressTint="@color/ide_primary"
+            android:visibility="gone" />
+
+        <!-- Quick Symbol Bar -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="@color/ide_surface_variant"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/symbolBar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp" />
+        </HorizontalScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ide_border" />
+
+        <!-- Bottom Output Panel Toggle Header -->
+        <LinearLayout
+            android:id="@+id/outputHeader"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:background="@color/ide_surface"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp">
+
+            <TextView
+                android:id="@+id/tabLog"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Build Log"
+                android:textColor="@color/ide_primary"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabApks"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="APK (0)"
+                android:textColor="@color/ide_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tabDiagnostics"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Lỗi (0)"
+                android:textColor="@color/ide_text_secondary"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvBuildStage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingEnd="8dp"
+                android:text=""
+                android:textColor="@color/ide_text_muted"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/btnToggleOutput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="4dp"
+                android:text="▲"
+                android:textColor="@color/ide_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Collapsible Output Content -->
+        <FrameLayout
+            android:id="@+id/outputPanel"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:background="@color/ide_bg"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLogs"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvApks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDiagnostics"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <!-- File Tree Drawer -->
+    <LinearLayout
+        android:layout_width="290dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/ide_surface"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="CÂY THƯ MỤC"
+                android:textColor="@color/ide_text_secondary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <ImageButton
+                android:id="@+id/btnNewFile"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tạo tệp"
+                android:src="@drawable/ic_add"
+                app:tint="@color/ide_text_primary" />
+
+            <ImageButton
+                android:id="@+id/btnNewFolder"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Tạo thư mục"
+                android:src="@drawable/ic_folder"
+                app:tint="@color/ide_text_secondary" />
+
+            <ImageButton
+                android:id="@+id/btnKeystoreDrawer"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Keystore"
+                android:src="@drawable/ic_key"
+                app:tint="@color/ide_warning" />
+
+            <ImageButton
+                android:id="@+id/btnSettingsDrawer"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Cài đặt"
+                android:src="@drawable/ic_settings"
+                app:tint="@color/ide_text_secondary" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ide_border" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvFileTree"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:paddingVertical="4dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/ide_border" />
+
+        <TextView
+            android:id="@+id/btnBackHome"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="14dp"
+            android:text="← Quay về danh sách dự án"
+            android:textColor="@color/ide_primary"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</androidx.drawerlayout.widget.DrawerLayout>

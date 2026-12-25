@@ -1,0 +1,9 @@
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep class com.droidforge.ide.model.** { *; }
+-keep class com.droidforge.ide.build.** { *; }
+-keep class org.eclipse.jdt.** { *; }
+-keep class com.android.apksig.** { *; }
+-keep class org.bouncycastle.** { *; }
+-dontwarn org.eclipse.jdt.**
+-dontwarn javax.lang.model.**
+-dontwarn org.bouncycastle.**

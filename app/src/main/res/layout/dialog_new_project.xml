@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tên ứng dụng">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAppName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:text="MyAndroidApp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Package Name">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPackageName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:inputType="textNoSuggestions"
+                android:text="com.example.myapp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Loại dự án"
+            android:textColor="@color/ide_text_secondary"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/rgProjectType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <RadioButton
+                android:id="@+id/rbJavaViews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Java + XML (Offline &amp; Cloud)"
+                android:textColor="@color/ide_text_primary" />
+
+            <RadioButton
+                android:id="@+id/rbWebView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="HTML / CSS / JS → WebView APK (Offline &amp; Cloud)"
+                android:textColor="@color/ide_text_primary" />
+
+            <RadioButton
+                android:id="@+id/rbKotlinCompose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kotlin + Jetpack Compose (Cloud Gradle)"
+                android:textColor="@color/ide_text_primary" />
+
+            <RadioButton
+                android:id="@+id/rbKotlinViews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Kotlin + XML Material 3 (Cloud Gradle)"
+                android:textColor="@color/ide_text_primary" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:hint="Min SDK">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etMinSdk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="24" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:hint="Target SDK">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etTargetSdk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="number"
+                    android:text="35" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
