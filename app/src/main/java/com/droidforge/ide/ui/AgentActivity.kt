@@ -56,6 +56,7 @@ class AgentActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAgentBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.droidforge.ide.util.InsetsHelper.applySystemBarsAndIme(this, binding.root)
 
         store = AiConfigStore(this)
         val projectId = intent.getStringExtra(EXTRA_PROJECT_ID)

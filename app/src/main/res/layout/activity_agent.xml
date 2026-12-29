@@ -223,49 +223,55 @@
             android:clipToPadding="false"
             android:padding="10dp" />
 
-        <LinearLayout
+        <ScrollView
             android:id="@+id/emptyTimeline"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="28dp">
+            android:fillViewport="true">
 
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_ai_spark"
-                app:tint="@color/ide_tertiary" />
-
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="Antigravity Multi-AI Agent"
-                android:textColor="@color/ide_text_primary"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
                 android:gravity="center"
-                android:text="Giao công việc phức tạp — nhiều AI sẽ tự lập kế hoạch, chỉnh sửa code, kiểm tra lỗi và tự động đổi API khi gặp 429/lỗi mạng để hoàn tất không bị dừng."
-                android:textColor="@color/ide_text_secondary"
-                android:textSize="12sp" />
+                android:orientation="vertical"
+                android:padding="20dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSetupApisEmpty"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_marginTop="14dp"
-                android:text="Thêm / Quản lý Nguồn API"
-                android:textColor="@color/ide_tertiary"
-                app:strokeColor="@color/ide_tertiary" />
-        </LinearLayout>
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_ai_spark"
+                    app:tint="@color/ide_tertiary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Antigravity Multi-AI Agent"
+                    android:textColor="@color/ide_text_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center"
+                    android:text="Giao công việc phức tạp — nhiều AI sẽ tự lập kế hoạch, chỉnh sửa code, kiểm tra lỗi và tự động đổi API khi gặp 429/lỗi mạng để hoàn tất không bị dừng."
+                    android:textColor="@color/ide_text_secondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSetupApisEmpty"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="14dp"
+                    android:text="Thêm / Quản lý Nguồn API"
+                    android:textColor="@color/ide_tertiary"
+                    app:strokeColor="@color/ide_tertiary" />
+            </LinearLayout>
+        </ScrollView>
     </FrameLayout>
 
     <!-- Changed Files Quick Strip -->

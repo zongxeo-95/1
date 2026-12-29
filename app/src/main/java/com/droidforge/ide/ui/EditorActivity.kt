@@ -81,6 +81,7 @@ class EditorActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityEditorBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.droidforge.ide.util.InsetsHelper.applySystemBarsAndIme(this, binding.root)
 
         prefs = PreferencesManager(this)
         repo = ProjectRepository()
@@ -532,8 +533,9 @@ class EditorActivity : AppCompatActivity() {
 
     private fun setBuildingUi(building: Boolean) {
         binding.buildProgress.visibility = if (building) View.VISIBLE else View.GONE
-        binding.btnBuildApk.setImageResource(if (building) R.drawable.ic_stop else R.drawable.ic_play)
-        binding.btnBuildApk.imageTintList = ContextCompat.getColorStateList(
+        binding.btnBuildApk.setIconResource(if (building) R.drawable.ic_stop else R.drawable.ic_play)
+        binding.btnBuildApk.text = if (building) "Dừng" else "APK"
+        binding.btnBuildApk.backgroundTintList = ContextCompat.getColorStateList(
             this, if (building) R.color.ide_error else R.color.ide_success
         )
         if (!building) binding.tvBuildStage.text = ""

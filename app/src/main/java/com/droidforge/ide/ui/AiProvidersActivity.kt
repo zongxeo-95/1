@@ -44,6 +44,7 @@ class AiProvidersActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAiProvidersBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.droidforge.ide.util.InsetsHelper.applySystemBarsAndIme(this, binding.root)
 
         store = AiConfigStore(this)
         binding.toolbar.setNavigationOnClickListener { finish() }

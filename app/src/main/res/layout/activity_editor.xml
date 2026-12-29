@@ -19,12 +19,12 @@
             android:background="@color/ide_surface"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="6dp">
+            android:paddingHorizontal="4dp">
 
             <ImageButton
                 android:id="@+id/btnDrawer"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Cây thư mục"
                 android:src="@drawable/ic_menu"
@@ -33,7 +33,7 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
+                android:layout_marginStart="2dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
@@ -45,7 +45,7 @@
                     android:maxLines="1"
                     android:text="Project"
                     android:textColor="@color/ide_text_primary"
-                    android:textSize="14sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -63,20 +63,20 @@
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBuildMode"
                 android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:layout_marginEnd="4dp"
+                android:layout_height="30dp"
+                android:layout_marginEnd="2dp"
                 android:text="Offline"
                 android:textColor="@color/ide_text_primary"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 app:chipBackgroundColor="@color/ide_elevated"
                 app:chipStrokeColor="@color/ide_border"
                 app:chipStrokeWidth="1dp"
-                app:chipMinTouchTargetSize="32dp" />
+                app:chipMinTouchTargetSize="30dp" />
 
             <ImageButton
                 android:id="@+id/btnAiAgent"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Antigravity AI Agent"
                 android:src="@drawable/ic_ai_spark"
@@ -84,8 +84,8 @@
 
             <ImageButton
                 android:id="@+id/btnDesignerOrPreview"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Thiết kế UI / Xem thử"
                 android:src="@drawable/ic_design"
@@ -93,21 +93,31 @@
 
             <ImageButton
                 android:id="@+id/btnSave"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/action_save"
                 android:src="@drawable/ic_save"
                 app:tint="@color/ide_text_primary" />
 
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnBuildApk"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/action_build"
-                android:src="@drawable/ic_play"
-                app:tint="@color/ide_success" />
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="2dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="10dp"
+                android:text="APK"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                app:backgroundTint="@color/ide_success"
+                app:cornerRadius="8dp"
+                app:icon="@drawable/ic_play"
+                app:iconPadding="2dp"
+                app:iconSize="14dp"
+                app:iconTint="@color/white" />
 
         </LinearLayout>
 

@@ -199,11 +199,14 @@
                             android:layout_width="0dp"
                             android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginEnd="6dp"
+                            android:layout_marginEnd="4dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:paddingHorizontal="6dp"
                             android:text="Nhập ZIP"
-                            android:textSize="12sp"
-                            app:strokeColor="#4C8DFF"
-                            android:textColor="@color/ide_on_primary_container" />
+                            android:textColor="@color/ide_on_primary_container"
+                            android:textSize="11sp"
+                            app:strokeColor="#4C8DFF" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnKeystore"
@@ -211,11 +214,14 @@
                             android:layout_width="0dp"
                             android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginHorizontal="3dp"
+                            android:layout_marginHorizontal="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:paddingHorizontal="6dp"
                             android:text="Keystore"
-                            android:textSize="12sp"
-                            app:strokeColor="#4C8DFF"
-                            android:textColor="@color/ide_on_primary_container" />
+                            android:textColor="@color/ide_on_primary_container"
+                            android:textSize="11sp"
+                            app:strokeColor="#4C8DFF" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btnSettings"
@@ -223,11 +229,14 @@
                             android:layout_width="0dp"
                             android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:layout_marginStart="6dp"
+                            android:layout_marginStart="4dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:paddingHorizontal="6dp"
                             android:text="Cài đặt"
-                            android:textSize="12sp"
-                            app:strokeColor="#4C8DFF"
-                            android:textColor="@color/ide_on_primary_container" />
+                            android:textColor="@color/ide_on_primary_container"
+                            android:textSize="11sp"
+                            app:strokeColor="#4C8DFF" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

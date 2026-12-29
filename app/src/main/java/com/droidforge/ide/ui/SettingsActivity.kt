@@ -44,6 +44,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        com.droidforge.ide.util.InsetsHelper.applySystemBarsAndIme(this, binding.root)
 
         prefs = PreferencesManager(this)
         toolchain = ToolchainManager(this, prefs)
