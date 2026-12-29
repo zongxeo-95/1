@@ -1,7 +1,17 @@
-# DroidForge IDE
+# Antigravity IDE (DroidForge)
 
-Ứng dụng **Android IDE native** (viết bằng **Kotlin + Material 3 + Sora Editor**) cho phép lập trình, thiết kế giao diện XML, xem trước WebView, ký Keystore và **xuất APK trực tiếp** bằng cả hai chế độ:
+Ứng dụng **Android Antigravity Clone & IDE native** (viết bằng **Kotlin + Material 3 + Sora Editor**) tích hợp **Multi-AI Agent Orchestrator** cho phép thêm **nhiều nguồn API / nhiều AI key** để tự động chuyển đổi (failover) và **hoàn thành công việc được giao mà không bị dừng**, kết hợp khả năng lập trình & **xuất APK trực tiếp** bằng cả hai chế độ:
 
+- **Antigravity Multi-AI Agent (Không bao giờ dừng):**
+  - **Đa nguồn API (15+ preset + Custom):** Google Gemini (Native), OpenRouter, Groq, OpenAI, Anthropic Claude, DeepSeek, Cerebras, Mistral/Codestral, xAI Grok, Together AI, Fireworks, SiliconFlow, Ollama (Local/LAN), LM Studio và Custom OpenAI-compatible Endpoint.
+  - **Nhiều API Key trên mỗi nguồn:** Tự xoay vòng key khi gặp `429 Rate Limit` / hết quota / `401/403`.
+  - **4 chiến lược điều phối:**
+    - `Phân vai + Failover`: Ưu tiên AI theo vai trò (`ORCH`, `PLAN`, `CODE`, `REV`, `ALL`) và tự failover khi lỗi.
+    - `Chuỗi dự phòng tuần tự`: Ưu tiên `#1` → `#2` → `#3`…
+    - `Xoay vòng cân bằng tải`: Round-robin đều các AI.
+    - `Hội đồng đa AI`: Gọi song song nhiều AI lập kế hoạch rồi tổng hợp thực thi.
+  - **Anti-Stop Engine:** Retry kèm backoff, cooldown thông minh theo từng key, tự **chờ hết cooldown và chạy tiếp** (không hủy giữa chừng), **checkpoint JSON** sau mỗi bước, và **Foreground Service + WakeLock** chạy nền ổn định.
+  - **Công cụ Agent trực tiếp trên dự án:** `update_plan`, `list_files`, `read_file`, `write_file`, `replace_in_file`, `search_code`, `delete_file`, `check_syntax`, `run_build`, `delegate_subagent`, `finish_task`.
 - **Offline Build (trên thiết bị Android):** Pipeline 7 bước thực thụ (`aapt2 compile` → `aapt2 link` → **ECJ** biên dịch Java tích hợp sẵn → `D8` → đóng gói APK giữ `resources.arsc` không nén → **APKSigner** ký v1/v2/v3).
 - **Cloud Build (GitHub Actions):** Tự động đẩy mã nguồn lên repository GitHub qua REST Git Data API, kích hoạt workflow Gradle, theo dõi tiến trình build, tải APK artifact về máy (hỗ trợ đầy đủ **Kotlin**, **Jetpack Compose**, thư viện Gradle & bản **Release**).
 
@@ -22,6 +32,13 @@
 
 ```
 app/src/main/java/com/droidforge/ide/
+├── ai/
+│   ├── AiModels.kt                # Model nguồn API, preset, role, chiến lược, session
+│   ├── AiConfigStore.kt           # Lưu đa API key, cooldown, import/export JSON, checkpoint
+│   ├── MultiProviderLlmClient.kt  # HTTP client đa giao thức (OpenAI-compat, Gemini, Claude)
+│   ├── ProjectToolExecutor.kt     # Bộ công cụ file/search/plan/syntax/build/subagent
+│   ├── AntigravityAgentEngine.kt  # Engine điều phối đa AI, failover & không dừng
+│   └── AgentForegroundService.kt  # Foreground Service + WakeLock giữ tác vụ chạy nền
 ├── DroidForgeApp.kt               # Khởi tạo thư mục & BouncyCastle provider
 ├── model/IdeModels.kt             # Model project, tab, build log, keystore, cloud config
 ├── data/

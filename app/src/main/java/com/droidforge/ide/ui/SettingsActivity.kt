@@ -89,6 +89,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun bindActions() {
+        binding.btnManageAiProviders.setOnClickListener {
+            startActivity(android.content.Intent(this, AiProvidersActivity::class.java))
+        }
         binding.btnDlAndroidJar.setOnClickListener {
             val url = binding.etAndroidJarUrl.text?.toString()?.trim().orEmpty()
             prefs.androidJarUrl = url

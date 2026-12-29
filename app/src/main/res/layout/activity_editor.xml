@@ -74,6 +74,15 @@
                 app:chipMinTouchTargetSize="32dp" />
 
             <ImageButton
+                android:id="@+id/btnAiAgent"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Antigravity AI Agent"
+                android:src="@drawable/ic_ai_spark"
+                app:tint="@color/ide_tertiary" />
+
+            <ImageButton
                 android:id="@+id/btnDesignerOrPreview"
                 android:layout_width="38dp"
                 android:layout_height="38dp"

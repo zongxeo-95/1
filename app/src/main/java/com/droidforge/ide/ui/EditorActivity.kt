@@ -123,8 +123,9 @@ class EditorActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         applyEditorPrefs()
+        refreshFileTree()
         refreshApkList()
-        // Reload active tab if modified externally (e.g. LayoutEditorActivity)
+        // Reload active tab if modified externally (e.g. LayoutEditorActivity or AI Agent)
         if (activeTabIndex in openTabs.indices) {
             val tab = openTabs[activeTabIndex]
             if (!tab.isDirty && tab.file.exists()) {
@@ -220,6 +221,13 @@ class EditorActivity : AppCompatActivity() {
         binding.btnNewFolder.setOnClickListener { promptCreateEntry(isDirectory = true) }
         binding.btnKeystoreDrawer.setOnClickListener { startActivity(Intent(this, KeystoreActivity::class.java)) }
         binding.btnSettingsDrawer.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        binding.btnAiAgent.setOnClickListener {
+            saveAllDirtyTabs()
+            startActivity(
+                Intent(this, AgentActivity::class.java)
+                    .putExtra(AgentActivity.EXTRA_PROJECT_ID, project.id)
+            )
+        }
 
         binding.chipBuildMode.setOnClickListener {
             val next = if (project.preferredBuildMode == BuildMode.OFFLINE) BuildMode.CLOUD else BuildMode.OFFLINE

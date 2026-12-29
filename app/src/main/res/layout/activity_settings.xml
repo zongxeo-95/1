@@ -30,6 +30,56 @@
             android:orientation="vertical"
             android:padding="16dp">
 
+            <!-- Multi-AI API Pool Shortcut Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/IdeCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/ide_tertiary_container"
+                app:strokeColor="#6E47C2">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0. Nguồn API &amp; Đa AI (Antigravity)"
+                            android:textColor="@color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Thêm Gemini, OpenRouter, Groq, OpenAI, Claude, DeepSeek, Ollama…"
+                            android:textColor="@color/ide_text_primary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnManageAiProviders"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Quản lý"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/ide_tertiary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Offline Toolchain Card -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/IdeCard"

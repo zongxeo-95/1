@@ -67,6 +67,9 @@ class MainActivity : AppCompatActivity() {
         binding.rvProjects.layoutManager = LinearLayoutManager(this)
 
         binding.fabNewProject.setOnClickListener { showNewProjectDialog(ProjectType.JAVA_VIEWS) }
+        binding.btnOpenAgent.setOnClickListener { startActivity(Intent(this, AgentActivity::class.java)) }
+        binding.btnAiProviders.setOnClickListener { startActivity(Intent(this, AiProvidersActivity::class.java)) }
+        binding.badgeAiStatus.setOnClickListener { startActivity(Intent(this, AiProvidersActivity::class.java)) }
         binding.btnImportZip.setOnClickListener { importZipLauncher.launch(arrayOf("application/zip", "application/octet-stream")) }
         binding.btnKeystore.setOnClickListener { startActivity(Intent(this, KeystoreActivity::class.java)) }
         binding.btnSettings.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
@@ -81,6 +84,15 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshStatus() {
+        val aiPool = com.droidforge.ide.ai.AiConfigStore(this).getPoolSnapshot()
+        if (aiPool.enabledProviders > 0) {
+            binding.badgeAiStatus.text = "● ${aiPool.enabledProviders} AI • ${aiPool.readyKeys}/${aiPool.totalKeys} keys"
+            binding.badgeAiStatus.setTextColor(ContextCompat.getColor(this, R.color.ide_success))
+        } else {
+            binding.badgeAiStatus.text = "○ Chưa thêm AI"
+            binding.badgeAiStatus.setTextColor(ContextCompat.getColor(this, R.color.ide_warning))
+        }
+
         val st = toolchain.checkStatus()
         if (st.isOfflineReady) {
             binding.badgeOffline.text = "● Offline Build: Sẵn sàng"

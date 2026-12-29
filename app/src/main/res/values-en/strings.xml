@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">DroidForge IDE</string>
-    <string name="app_subtitle">Mobile Android IDE • Offline &amp; Cloud APK</string>
+    <string name="app_name">Antigravity IDE</string>
+    <string name="app_subtitle">Multi-AI Agent • Auto-Failover APIs • Mobile APK Builder</string>
     <string name="action_new_project">New Project</string>
     <string name="action_import_zip">Import ZIP</string>
     <string name="action_keystore">Keystore</string>
